@@ -1,0 +1,155 @@
+/* pages/OrdersPage.module.css */
+.page { padding: 40px 0 60px; }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.title { font-family: var(--font-display); font-size: 2rem; }
+.headerRight { display: flex; align-items: center; gap: 12px; }
+.refreshNote { font-size: 0.8rem; color: var(--brand-muted); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+/* Order list */
+.list { display: flex; flex-direction: column; gap: 10px; }
+
+.orderCard {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  border: 2px solid transparent;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--transition);
+  width: 100%;
+}
+.orderCard:hover { border-color: #fed7aa; transform: translateX(2px); }
+.orderCardActive { border-color: var(--brand-primary) !important; background: #fff7ed; }
+
+.orderCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+.orderId { font-size: 0.78rem; font-weight: 700; color: var(--brand-primary); display: block; }
+.orderName { font-size: 0.92rem; font-weight: 600; color: var(--brand-dark); }
+
+.orderCardBottom {
+  display: flex;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--brand-muted);
+  align-items: center;
+}
+.orderTotal { font-weight: 700; color: var(--brand-dark); }
+.orderDate { margin-left: auto; }
+
+/* Detail panel */
+.detailCard {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.detailHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+.detailTitle { font-family: var(--font-display); font-size: 1.4rem; }
+.detailDate { font-size: 0.82rem; color: var(--brand-muted); margin-top: 4px; }
+
+.divider { border: none; border-top: 1px solid var(--brand-border); margin: 20px 0; }
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 520px) { .infoGrid { grid-template-columns: 1fr; } }
+.infoLabel { display: block; font-size: 0.75rem; font-weight: 600; color: var(--brand-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+.infoValue { font-size: 0.9rem; color: var(--brand-dark); font-weight: 500; }
+
+.itemsTitle { font-family: var(--font-body); font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; }
+.itemsList { display: flex; flex-direction: column; gap: 10px; }
+
+.itemRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+.itemImg { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.itemName { flex: 1; font-weight: 500; }
+.itemQty { color: var(--brand-muted); font-size: 0.85rem; }
+.itemPrice { font-weight: 700; color: var(--brand-primary); min-width: 60px; text-align: right; }
+
+.detailTotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px solid var(--brand-border);
+  color: var(--brand-dark);
+}
+
+.detailPlaceholder {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 60px 24px;
+  text-align: center;
+  color: var(--brand-muted);
+  box-shadow: var(--shadow-card);
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ── v2 additions ── */
+.payMethodChip {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  color: var(--brand-dark);
+  font-weight: 500;
+  margin-left: auto;
+}
+
+/* ── v3 responsive additions ── */
+@media (max-width: 640px) {
+  .page  { padding: 24px 0 48px; }
+  .title { font-size: 1.5rem; }
+  .detailCard { padding: 18px; }
+  .detailTitle { font-size: 1.1rem; }
+  .orderCardBottom { flex-wrap: wrap; gap: 6px; }
+  .orderDate { margin-left: 0; }
+  .itemRow { flex-wrap: wrap; }
+  .itemPrice { min-width: auto; }
+  .headerRight { flex-wrap: wrap; gap: 8px; }
+  .refreshNote { font-size: 0.72rem; }
+}
+
+/* ── v4: Phone field in detail panel ── */
+.phoneValue { font-size: 0.9rem; color: var(--brand-dark); font-weight: 500; }

@@ -1,0 +1,90 @@
+/* components/OrderStatusBadge.module.css */
+.timeline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding: 16px 0 8px;
+  position: relative;
+}
+
+.stepWrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.connector {
+  flex: 1;
+  height: 3px;
+  background: var(--brand-border);
+  border-radius: 2px;
+  transition: background 0.4s;
+  margin: 0 -2px;
+  margin-top: -28px; /* align with dot center */
+  position: relative;
+  z-index: 0;
+}
+.connectorActive { background: var(--brand-primary); }
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--brand-border);
+  color: var(--brand-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border: 3px solid white;
+  box-shadow: 0 0 0 2px var(--brand-border);
+  transition: all 0.3s var(--ease);
+}
+
+.completed .dot {
+  background: var(--brand-primary);
+  color: white;
+  box-shadow: 0 0 0 2px var(--brand-primary);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.current .dot {
+  background: white;
+  box-shadow: 0 0 0 3px var(--brand-primary);
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px var(--brand-primary); }
+  50% { box-shadow: 0 0 0 6px rgba(249,115,22,0.2); }
+}
+
+.stepInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.stepLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand-dark);
+}
+.stepDesc {
+  font-size: 0.7rem;
+  color: var(--brand-muted);
+}
+
+.completed .stepLabel { color: var(--brand-primary); }
+.current .stepLabel { color: var(--brand-primary); }

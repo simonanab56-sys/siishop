@@ -1,0 +1,234 @@
+/* components/auth/AuthModal.module.css */
+
+/* ── Backdrop ── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Modal card ── */
+.modal {
+  background: white;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+  overflow: hidden;
+  animation: slideUp 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--brand-border);
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+.closeBtn {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  color: var(--brand-muted);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+.closeBtn:hover { background: var(--brand-border); color: var(--brand-dark); }
+
+/* ── Tab switcher ── */
+.tabs {
+  display: flex;
+  background: var(--brand-surface);
+  border-bottom: 1px solid var(--brand-border);
+}
+.tab {
+  flex: 1;
+  padding: 12px;
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--brand-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition);
+}
+.tab:hover { color: var(--brand-primary); }
+.tabActive {
+  color: var(--brand-primary);
+  border-bottom-color: var(--brand-primary);
+  background: white;
+}
+
+/* ── Banners ── */
+.errorBanner {
+  margin: 12px 24px 0;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: #991b1b;
+  font-weight: 500;
+}
+.successBanner {
+  margin: 12px 24px 0;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: #166534;
+  font-weight: 500;
+}
+
+/* ── Form ── */
+.form {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brand-dark);
+}
+
+.submitBtn {
+  width: 100%;
+  padding: 13px !important;
+  font-size: 0.95rem !important;
+  border-radius: 10px !important;
+  margin-top: 4px;
+}
+
+.textLink {
+  background: none;
+  border: none;
+  color: var(--brand-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  padding: 2px;
+  transition: opacity var(--transition);
+}
+.textLink:hover { opacity: 0.75; }
+
+/* ── Divider ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brand-muted);
+  font-size: 0.8rem;
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--brand-border);
+}
+
+/* ── Google button ── */
+.googleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px;
+  background: white;
+  border: 1.5px solid var(--brand-border);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--brand-dark);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.soon {
+  font-size: 0.72rem;
+  background: #f1f5f9;
+  padding: 2px 7px;
+  border-radius: 20px;
+  color: var(--brand-muted);
+}
+
+/* ── Forgot hint ── */
+.forgotHint {
+  font-size: 0.88rem;
+  color: var(--brand-muted);
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+/* ── v2: vendor registration additions ── */
+.vendorToggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--brand-dark);
+  cursor: pointer;
+  padding: 10px 12px;
+  background: var(--brand-vendor-light, #f5f3ff);
+  border: 1.5px solid var(--brand-vendor-border, #ddd6fe);
+  border-radius: var(--radius-sm);
+  user-select: none;
+}
+.vendorToggle input[type="checkbox"] { width: 16px; height: 16px; accent-color: #7c3aed; flex-shrink: 0; }
+
+.vendorFields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background: var(--brand-vendor-light, #f5f3ff);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brand-vendor-border, #ddd6fe);
+  animation: slideDown 0.2s var(--ease);
+}
+@keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+.vendorNote {
+  font-size: 0.78rem;
+  color: #6d28d9;
+  line-height: 1.5;
+  background: white;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--brand-vendor-border, #ddd6fe);
+}

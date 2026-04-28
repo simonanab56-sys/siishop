@@ -1,0 +1,12 @@
+{
+  "name": "feastflow",
+  "version": "1.0.0",
+  "description": "Full-stack food delivery app — root workspace scripts",
+  "private": true,
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "start:backend": "cd backend && npm start"
+  }
+}
